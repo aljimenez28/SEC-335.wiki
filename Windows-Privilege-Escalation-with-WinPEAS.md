@@ -1,9 +1,17 @@
 ## Task: Setup Vulnerable VM
-1. Bypass method:
-`
-Set-ExecutionPolicy -ExecutionPolicy bypass -scope currentuser
-`
-2. Document the 10 vulnerabilities to explain how it elevates privileges. This should explain what specific weakness is being exploited.
-3. Provide links to resources that show how to exploit the vulnerabilities
-4. Write a short summary on how to exploit each vulnerability
-5. Write a short summary on how to fit each vulnerability
+Bypass method: `Set-ExecutionPolicy -ExecutionPolicy bypass -scope currentuser`
+
+| # | Vulnerability | Exploit | Fix | Resource |
+|---|---|---|---|---|
+| 1 | Unquoted service path — `VulnSvc` (`C:\Program Files\Vulnerable Service\Vulnerable Service.exe`) | Drop payload at an earlier unquoted breakpoint (e.g. `C:\Program.exe`), restart service | Quote the `ImagePath` value | [HackTricks - Unquoted Service Path](https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation#unquoted-service-paths) |
+| 2 | AlwaysInstallElevated (HKLM + HKCU = 1) | Build malicious MSI (`msfvenom -f msi`), run with `msiexec /quiet /qn /i payload.msi` | Set both registry values to 0 or delete them | [HackTricks - AlwaysInstallElevated](https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation#alwaysinstallelevated) |
+| 3 | Weak service permissions — `WeakSvc` | `sc config WeakSvc binpath= "C:\payload.exe"`, then restart service | Reset service ACL with `sc sdset` so only admins can reconfigure | [HackTricks - Modifiable Services](https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation#services) |
+| 4 | Weak registry permissions — `RegSvc` | `reg add` to overwrite `ImagePath` directly under the service's registry key | Restrict registry key ACL to admins only | [HackTricks - Services Registry Permissions](https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation#services-registry-modify-permissions) |
+| 5 | DLL hijacking — `DLLHijackSvc` (`C:\Program Files\DLL Hijack App`) | Drop malicious DLL with expected filename in the writable, earlier-searched folder | Load DLLs by full path in code; restrict folder write access | [HackTricks - DLL Hijacking](https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation/dll-hijacking) |
+| 6 | Missing binary — `MissingBinSvc` (`C:\Program Files\Missing App`) | Create payload at the exact expected path, start the service | Remove orphaned service entry or restore real binary with locked-down folder | [HackTricks - Services](https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation#services) |
+| 7 | Writable PATH directory (`C:\Program Files\Common PATH`) | Drop payload named after a commonly-invoked binary in the writable PATH folder | Remove directory from PATH or restrict its ACL | [HackTricks - PATH Interception](https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation#path-interception) |
+| 8 | Writable all-users startup folder | Drop payload exe in the Startup folder, executes at next login for any user | Restrict write access to Administrators/SYSTEM only | [HackTricks - Autoruns](https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation#autoruns) |
+| 9 | Unattend.xml with plaintext credentials (`C:\Windows\Panther\Unattend\Unattended.xml`) | Decode Base64 `<Password>` field to recover cleartext credential | Delete unattend files after provisioning | [HackTricks - Unattend Files](https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation#unattended-files) |
+| 10 | Vulnerable scheduled task — `VulnScheduledTask` (unquoted path, `C:\Program Files\Scheduled Task`) | Drop payload at unquoted breakpoint, trigger task (`schtasks /run /tn VulnScheduledTask`) | Quote task action path, restrict directory ACL | [HackTricks - Scheduled Tasks](https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation#scheduled-tasks) |
+
+<img width="1272" height="914" alt="image" src="https://github.com/user-attachments/assets/cabf9a12-8811-4f2e-8091-09d782df0ca5" />
