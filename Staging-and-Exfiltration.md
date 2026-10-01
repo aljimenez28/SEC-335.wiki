@@ -52,22 +52,22 @@ Shows the network interfaces on the Windows system and their administrative/conn
 
 It can reveal which network interfaces are present and which ones are currently connected, helping an attacker understand the host's network environment.
 
-### LOLbin Command #4
+### LOLbin Command #4: net.exe
 ```
-qwinsta
+C:\Windows\system32\net.exe stop "samss" /y
 ```
 
-<img width="526" height="64" alt="image" src="https://github.com/user-attachments/assets/3a6b60f8-b941-429d-bf67-9f0cc9b8991a" />
+<img width="502" height="72" alt="image" src="https://github.com/user-attachments/assets/8d7487a9-ec64-441e-995b-b69abab1e13a" />
 
 
 **What it gathers:**
 
-Information about the user sessions currently present on the Windows system, including session names, IDs and their status.
+It can pause or stop services on the target system
 
 
 **Why an attacker wants it:**
 
-It can show whether other users are currently logged in or connected to the system, which provides information about active sessions.
+Atta
 
 
 ### LOLbin Command #5:
