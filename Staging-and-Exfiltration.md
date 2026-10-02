@@ -1,6 +1,20 @@
 # Task 1: Enumeration
 <img width="550" height="150" alt="image" src="https://github.com/user-attachments/assets/af5b413b-4d7a-4987-ac49-72b49ce5d91d" />
 
+
+
+
+## Enumeration Commands
+
+[Enumeration.ps1!](https://github.com/aljimenez28/SEC-335/blob/main/enumerate.ps1)
+
+My enumeration script that I made in notepad:
+
+<img width="556" height="275" alt="image" src="https://github.com/user-attachments/assets/dcbf336b-b5c6-4361-9c43-081c6c7807c0" />
+
+
+***
+
 ### **LOLbin Command #1:**
 ```
 wmic qfe list brief
@@ -82,11 +96,22 @@ This is useful because it reveals the DNS server that is being used by the machi
 
 After completing all enumeration commands, compress all output files into one archive using each of these compression tools from the “Lab Environment Setup.”
 
-After downloading 7zip, I am compressing and archiving the file:
-<img width="750" height="34" alt="image" src="https://github.com/user-attachments/assets/89af2dee-0b35-48c9-b82b-7993a54008fa" />
+* Switch to WindowsISE, type in the following script and make it into a .dds file. Then type in the following command to compress it into a zip file
 
+
+<img width="890" height="457" alt="image" src="https://github.com/user-attachments/assets/4d1d5f94-6f83-486c-a37b-d53b73cb0573" />
+
+
+* Here, 7zip was the method of compression
 
 <img width="872" height="252" alt="image" src="https://github.com/user-attachments/assets/ddc3a22e-aedf-4df1-8b94-f2a52502133a" />
 
 
+
 <img width="448" height="146" alt="image" src="https://github.com/user-attachments/assets/ba197430-3006-4813-a246-6cd243a4db09" />
+
+* The proper result: 
+
+<img width="596" height="160" alt="image" src="https://github.com/user-attachments/assets/af897c4d-cfa7-4573-aba9-54567d71ec68" />
+
+
