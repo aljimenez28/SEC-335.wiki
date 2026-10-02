@@ -3,21 +3,20 @@
 
 ### **LOLbin Command #1:**
 ```
-wmic os get caption
-wmic os get osarchitecture
-wmic os get version
+wmic qfe list brief
 ```
 
-<img width="278" height="162" alt="image" src="https://github.com/user-attachments/assets/02774022-bbb8-4808-90f9-399ec21348af" />
+<img width="928" height="124" alt="image" src="https://github.com/user-attachments/assets/b6a35a6d-fee9-4839-b19d-a35790c2bbab" />
 
 
 **What it gathers:**
 
-Lists the event logs configured on the Windows system such as Security, System, and Application logs.
+This command gathers the updates installed on the machine, when they were installed, the hotfix, and who they were installed by
 
 **Why an attacker wants it:**
 
-Event logs can contain information about user activity, system activity, authentication events, errors, and other activity that can help and attacker understand what has happened on a compromised system
+This is essential for an attacker because if a system is out of date or missing an update, it could have vulnerabilities and other possible exploits
+
 
 ### **LOLbin Command #2**
 ```
@@ -27,12 +26,9 @@ cmd /c set
 <img width="1006" height="560" alt="image" src="https://github.com/user-attachments/assets/27528d2e-8746-403a-a205-193d6ce47fca" />
 
 
-**What it gathers:**
+**Why is this important to an attacker:**
 
-
-
-**Why an attacker wants it**
-
+``set`` is used to display the system's variables. ``/c`` makes sure that the window is closed right after it is run and this could be useful for an attacker if they are running a script in the background.
 
 
 ### LOLbin command #3
@@ -60,29 +56,37 @@ C:\Windows\system32\net.exe stop "samss" /y
 <img width="502" height="72" alt="image" src="https://github.com/user-attachments/assets/8d7487a9-ec64-441e-995b-b69abab1e13a" />
 
 
-**What it gathers:**
+**Why is this important to an attacker:**
 
-It can pause or stop services on the target system
-
-
-**Why an attacker wants it:**
-
-Atta
+This command has the ability to stop or pause services on the target system.
 
 
 ### LOLbin Command #5:
 ```
-hostname
+nslookup firefox.com
 ```
 
-<img width="200" height="50" alt="image" src="https://github.com/user-attachments/assets/7d2b93e1-e2e3-4cd0-b7e5-af76969f6ae9" />
+<img width="250" height="124" alt="image" src="https://github.com/user-attachments/assets/7fd00efd-4cca-4a7c-927f-45ff06b3c643" />
 
 
-**What it gathers:**
+**Why could this be useful for an attacker:**
 
-The computer's hostname
+This is useful because it reveals the DNS server that is being used by the machine.
 
 
-**Why an attacker wants it:**
 
-It identifies the specific host they're operating on which can help distinguish the compromised machine from other systems in the environment.
+***
+
+
+### Compression
+
+After completing all enumeration commands, compress all output files into one archive using each of these compression tools from the “Lab Environment Setup.”
+
+After downloading 7zip, I am compressing and archiving the file:
+<img width="750" height="34" alt="image" src="https://github.com/user-attachments/assets/89af2dee-0b35-48c9-b82b-7993a54008fa" />
+
+
+<img width="872" height="252" alt="image" src="https://github.com/user-attachments/assets/ddc3a22e-aedf-4df1-8b94-f2a52502133a" />
+
+
+<img width="448" height="146" alt="image" src="https://github.com/user-attachments/assets/ba197430-3006-4813-a246-6cd243a4db09" />
