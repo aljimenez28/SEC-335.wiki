@@ -1,3 +1,13 @@
+# Contents:
+
+* ### **[Task 1: Enumeration](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration/#task-1-enumeration)**
+* ### **[Task 2: Exfiltration via C2 Channel](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration/#task-2-exfiltration-via-c2-channel)**
+
+
+
+
+
+
 # Task 1: Enumeration
 <img width="550" height="150" alt="image" src="https://github.com/user-attachments/assets/af5b413b-4d7a-4987-ac49-72b49ce5d91d" />
 
@@ -96,17 +106,38 @@ This is useful because it reveals the DNS server that is being used by the machi
 
 After completing all enumeration commands, compress all output files into one archive using each of these compression tools from the “Lab Environment Setup.”
 
-* Switch to WindowsISE, type in the following script and make it into a .dds file. Then type in the following command to compress it into a zip file
+* Switch to WindowsISE, type in [the following script](https://github.com/aljimenez28/SEC-335/blob/main/enum.ddf) and make it into a .dds file. Then type in the ``Compress-Archive`` command to compress it into a zip file
 
+```
+Compress-Archive -Path C:\temp\*.txt -DestinationPath C:\temp\archives\enum_out_pscompress.zip
+```
 
 <img width="890" height="457" alt="image" src="https://github.com/user-attachments/assets/4d1d5f94-6f83-486c-a37b-d53b73cb0573" />
 
 
 * Here, 7zip was the method of compression
 
+```
+"C:\Program Files\7-zip\7z.exe" a -tzip C:\temp\archives\enum_out_7z.zip C:\temp\*.txt
+```
+
 <img width="872" height="252" alt="image" src="https://github.com/user-attachments/assets/ddc3a22e-aedf-4df1-8b94-f2a52502133a" />
 
+* Here I used tar to compress the file into a zip file and then used ``%errorlevel%`` to confirm that the file was made
 
+```
+tar -czvf C:\temp\archives\enum_out.tar.gz -C C:\temp *.txt
+```
+
+<img width="649" height="76" alt="image" src="https://github.com/user-attachments/assets/e692cae3-c29e-4db1-a594-fec89510d229" />
+
+
+
+* Here the file was compressed in a .cab format using this command:
+
+```
+makecab /f C:\temp\enum.ddf
+```
 
 <img width="448" height="146" alt="image" src="https://github.com/user-attachments/assets/ba197430-3006-4813-a246-6cd243a4db09" />
 
@@ -115,3 +146,24 @@ After completing all enumeration commands, compress all output files into one ar
 <img width="596" height="160" alt="image" src="https://github.com/user-attachments/assets/af897c4d-cfa7-4573-aba9-54567d71ec68" />
 
 
+
+
+
+
+
+
+
+# Task 2: Exfiltration via C2 Channel
+
+Objective: Establish a reverse shell and exfiltrate the compressed archives to your C2 server.
+
+<img width="624" height="135" alt="image" src="https://github.com/user-attachments/assets/041b4fa7-5d5b-440e-ab2e-f1ceb1b72990" />
+
+
+## Part A: Reverse Shell Setup
+
+1. Generate a Meterpreter payload for your Windows VM and don’t use port 4444.
+> In your Kali VM run the following command
+```
+
+```
