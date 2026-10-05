@@ -235,3 +235,74 @@ ls -la /tmp
 ```
 
 <img width="632" height="379" alt="Screenshot 2026-10-02 204322" src="https://github.com/user-attachments/assets/5387a2e3-d60b-4608-9960-114dc5f96d84" />
+
+
+
+
+
+
+
+# Task 3: Archive Decompression and Verification
+
+Objective: Decompress each archive on Linux and verify data integrity.
+
+<img width="616" height="219" alt="Screenshot 2026-10-02 204753" src="https://github.com/user-attachments/assets/2a86e6a9-29e3-4859-8bdd-f421d42f2db1" />
+
+
+## Prerequisites 
+
+* Install 7zip-full
+
+```
+sudo apt install p7zip-full -y
+```
+
+<img width="592" height="148" alt="Screenshot 2026-10-02 205119" src="https://github.com/user-attachments/assets/8a160393-678e-463d-9c68-9025c436c575" />
+
+* Install cabextract
+
+```
+sudo apt install cabextract -y
+```
+<img width="636" height="505" alt="Screenshot 2026-10-02 205205" src="https://github.com/user-attachments/assets/a83b8d31-50f7-49ea-8da0-68d2ead2f5a5" />
+
+## [Video](https://drive.google.com/file/d/1kJBI1DHCoL8TY6tGpjhr7dJPUQqkIyQH/view?usp=sharing) showing decompression commands running
+
+* Destination folders need to be created first
+
+```
+mkdir -p ~/Desktop/tar_output ~/Desktop/7z_output ~/Desktop/pscompress_output ~/Desktop/cab_output
+```
+
+<img width="692" height="111" alt="Screenshot 2026-10-02 205456" src="https://github.com/user-attachments/assets/ef2f51ee-6f53-448b-90a1-4c063bf1a804" />
+
+
+* These commands are the ones used to decompress the archives on Kali
+
+```
+cd ~/tmp
+unzip enum_out_7z.zip -d ~/Desktop/7z_output/
+unzip enum_output_pscompress.zip -d ~/Desktop/pscompress_output/
+cabextract enum_output.cab -d ~/Desktop/cab_output/
+tar -xzvf enum_out.tar.gz -C ~/Desktop/tar_output/
+```
+
+## Show that one file from each archive is opened and readable
+
+* tar_output
+
+<img width="625" height="452" alt="Screenshot 2026-10-02 211644" src="https://github.com/user-attachments/assets/15f92384-4984-4441-ade4-3e0f7cac15c7" />
+
+* 7z_output
+
+<img width="560" height="434" alt="Screenshot 2026-10-02 211745" src="https://github.com/user-attachments/assets/af3243af-e537-4911-a05f-d27172c48ba5" />
+
+
+* pscompress_output
+
+<img width="598" height="483" alt="Screenshot 2026-10-02 211846" src="https://github.com/user-attachments/assets/6c5453a9-5fb3-4930-8390-4ca38e8c635d" />
+
+* cab_output
+
+<img width="528" height="387" alt="Screenshot 2026-10-02 211932" src="https://github.com/user-attachments/assets/5de774ff-d98b-4552-ab7f-4cda165cee62" />
+
