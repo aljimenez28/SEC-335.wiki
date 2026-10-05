@@ -6,8 +6,9 @@
 
 * ### **[Task 3: Archive Decompression and Verification](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration#task-3-archive-decompression-and-verification-1)**
 
+* ### **[Task 4: Non-Standard Protocol Exfiltration](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration#task-4-non-standard-protocol-exfiltration)**
 
-
+***
 
 
 # Task 1: Enumeration
