@@ -1,10 +1,10 @@
 # Contents:
 
-* ### **[Task 1: Enumeration](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration/#task-1-enumeration)**
+* ### **[Task 1: Enumeration](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration/#task-1-enumeration-1)**
 
-* ### **[Task 2: Exfiltration via C2 Channel](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration/#task-2-exfiltration-via-c2-channel)**
+* ### **[Task 2: Exfiltration via C2 Channel](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration/#task-2-exfiltration-via-c2-channel-1)**
 
-* ### **[Task 3: Archive Decompression and Verification](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration#task-3-archive-decompression-and-verification)**
+* ### **[Task 3: Archive Decompression and Verification](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration#task-3-archive-decompression-and-verification-1)**
 
 
 
