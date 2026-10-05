@@ -1,8 +1,10 @@
 # Contents:
 
 * ### **[Task 1: Enumeration](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration/#task-1-enumeration)**
+
 * ### **[Task 2: Exfiltration via C2 Channel](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration/#task-2-exfiltration-via-c2-channel)**
 
+* ### **[Task 3: Archive Decompression and Verification](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration#task-3-archive-decompression-and-verification)**
 
 
 
@@ -305,4 +307,25 @@ tar -xzvf enum_out.tar.gz -C ~/Desktop/tar_output/
 * cab_output
 
 <img width="528" height="387" alt="Screenshot 2026-10-02 211932" src="https://github.com/user-attachments/assets/5de774ff-d98b-4552-ab7f-4cda165cee62" />
+
+
+
+
+
+
+
+# Task 4: Non-Standard Protocol Exfiltration
+
+Objective: Exfiltrate data using protocols not typically used for file transfer.
+
+<img width="620" height="132" alt="Screenshot 2026-10-02 212708" src="https://github.com/user-attachments/assets/02e90696-1037-448b-bcff-28193ab729de" />
+
+## Your Task:
+
+1. Research two non-standard exfiltration methods (choose from ICMP, DNS, SMTP, or others)
+2. Set up the tools on your C2 server - the tools may already be on Kali like dnscat2
+3. Exfiltrate one of your archives from the Windows VM to your Kali server using each method
+4. Decompress the exfiltrated archive and verify the contents are readable by showing the contents of 1 file.
+
+<img width="639" height="488" alt="image" src="https://github.com/user-attachments/assets/51c02373-c2b0-458e-a83b-bbe1e70428f4" />
 
