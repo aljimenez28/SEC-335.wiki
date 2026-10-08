@@ -6,7 +6,7 @@
 
 * ### [Week 4- Staging and Exfiltration](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration)
 
-* ### [Week 5- Initial Access and Execution](https://github.com/aljimenez28/SEC-335/wiki/Staging-and-Exfiltration)
+* ### [Week 5- Initial Access and Execution](https://github.com/aljimenez28/SEC-335/wiki/Initial-Access-and-Execution-Techniques-%E2%80%90-Phishing,-Backdooring,-and-Lateral-Movement)
 
 * ### [Week 6- First Campaign](url)
 
