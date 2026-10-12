@@ -309,3 +309,8 @@ REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\system /v LocalA
    * ps
    * netstat -an
    * 5 additional enumeration commands of your choice
+
+
+** PROBLEM: Session won't open because "access is denied" **
+
+<img width="892" height="236" alt="image" src="https://github.com/user-attachments/assets/1f76e009-6de5-40ae-b792-b9788c4c69e3" />
