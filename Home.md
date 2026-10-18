@@ -8,7 +8,7 @@
 
 * ### [Week 5- Initial Access and Execution](https://github.com/aljimenez28/SEC-335/wiki/Initial-Access-and-Execution-Techniques-%E2%80%90-Phishing,-Backdooring,-and-Lateral-Movement)
 
-* ### [Week 6- First Campaign](url)
+* ### [Week 6- First Campaign](https://github.com/aljimenez28/SEC-335/wiki/Post%E2%80%90Exploitation-and-Local-Privilege-Escalation-Operations)
 
 
 # Course Description and Outcomes
