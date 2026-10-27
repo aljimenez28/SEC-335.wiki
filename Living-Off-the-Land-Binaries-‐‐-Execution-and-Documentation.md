@@ -186,3 +186,18 @@ makecab.exe is a signed Windows utility whose purpose is to compress files. Ther
 **Why this technique evades detection:**
 
 wmic.exe is built into Windows and is used constantly by legitimate sysadmins for remote management and scripting. It also generates way less logging detail than Powershell so its command chains leave a thinner forensic trail.
+
+
+
+
+
+
+
+
+
+
+## Part 4: LOLBin Detection and Threat Report
+
+Download [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) from the Microsoft website. 
+
+<img width="704" height="216" alt="image" src="https://github.com/user-attachments/assets/bcf58be0-f209-46ee-b558-dca88e716f3e" />
