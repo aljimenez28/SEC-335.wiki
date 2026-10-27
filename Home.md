@@ -10,11 +10,11 @@
 
 * ### [Week 6- First Campaign](https://github.com/aljimenez28/SEC-335/wiki/Post%E2%80%90Exploitation-and-Local-Privilege-Escalation-Operations)
 
-* ### [Week 7- Linux Privilege Escalation]( )
+* ### [Week 7- Linux Privilege Escalation](https://github.com/aljimenez28/SEC-335/wiki/Linux-Privilege-Escalation-Lab:-Vulnerability,-Discovery-&-Exploitation)
 
-* ### [Week 9- Linux Enumeration] ( )
+* ### [Week 9- Linux Enumeration]( )
 
-* ### [Week 10- Linux Initial Access] ( ) 
+* ### [Week 10- Linux Initial Access]( ) 
 
 # Course Description and Outcomes
 
