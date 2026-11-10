@@ -52,4 +52,68 @@ Find the native Linux command to run each item below; some are likely tools you 
 <img width="903" height="70" alt="image" src="https://github.com/user-attachments/assets/2f89ed05-b0f9-4972-afe8-a070d6956de0" />
 
 * What output reveals to attacker: 
-* MITRE ATT&CK teqhnique ID: 
+* MITRE ATT&CK technique ID:  
+
+---
+
+### 2. Running Processes
+
+* Command run: ``ps aux``
+* Screenshot: 
+
+
+* What output reveals to attacker:
+   * olo
+      * hey
+
+* MITRE ATT&CK technique ID:
+
+---
+
+### 3. Open network sockets and connections
+
+* Command run: ``sudo ss -tupna``
+* Screenshot:
+
+
+* What output reveals to attacker:
+
+* MITRE ATT&CK technique ID:
+
+---
+
+### 4. Running Services
+
+* Command run: ``systemctl list-units --type=service --state=running``
+
+* Screenshot:
+
+* What output reveals to attacker:
+
+* MITRE ATT&CK technique ID:
+
+---
+
+### 5. All local user accounts
+
+* Command run: ``cat /etc/passwd``
+
+* Screenshot: 
+
+* What output reveals to attacker:
+
+* MITRE ATT&CK technique ID:
+
+---
+
+### 6. All local groups
+
+* Command run: ``cat /etc/group``
+
+* Screenshot:
+
+* What output reveals to attacker:
+
+* MITRE ATT&CK technique ID:
+
+---
