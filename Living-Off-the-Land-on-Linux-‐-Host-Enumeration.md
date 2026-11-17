@@ -9,6 +9,8 @@ After completing this assignment, you will be able to:
 5. Compress collected data using multiple Linux-native compression tools
 6. Record a repeatable enumeration workflow in a shell script
 
+<img width="622" height="157" alt="image" src="https://github.com/user-attachments/assets/0e5e8473-bab8-4e20-8513-0e68835f91fa" />
+
 # Lab Environment Setup
 
 Use your container VM on 192.168.3.205. You need a standard (non-root) lab user account AND a sudo user account and access to your GitHub repository for submissions.
@@ -22,7 +24,7 @@ Your lab environment provides some compression tools. You can use **either** of 
 * zip (Info-ZIP) - creates .zip archives
 * 7z (p7zip) - creates .7z archives
 
-<img width="622" height="157" alt="image" src="https://github.com/user-attachments/assets/0e5e8473-bab8-4e20-8513-0e68835f91fa" />
+
 
 
 ### 🌟 Prerequisites- Complete before starting Task 1
