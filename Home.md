@@ -12,7 +12,7 @@
 
 * ### [Week 7- Linux Privilege Escalation](https://github.com/aljimenez28/SEC-335/wiki/Linux-Privilege-Escalation-Lab:-Vulnerability,-Discovery-&-Exploitation)
 
-* ### [Week 9- Linux Enumeration]( )
+* ### [Week 9- Linux Enumeration](https://github.com/aljimenez28/SEC-335/wiki/Living-Off-the-Land-on-Linux-%E2%80%90-Host-Enumeration)
 
 * ### [Week 10- Linux Initial Access]( ) 
 
