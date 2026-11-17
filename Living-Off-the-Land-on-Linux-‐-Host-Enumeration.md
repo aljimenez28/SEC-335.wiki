@@ -22,6 +22,9 @@ Your lab environment provides some compression tools. You can use **either** of 
 * zip (Info-ZIP) - creates .zip archives
 * 7z (p7zip) - creates .7z archives
 
+<img width="622" height="157" alt="image" src="https://github.com/user-attachments/assets/0e5e8473-bab8-4e20-8513-0e68835f91fa" />
+
+
 ### 🌟 Prerequisites- Complete before starting Task 1
 
 1. Read the documentation (man pages) for the selected compression tool above
@@ -291,9 +294,14 @@ The 12 commands above are the baseline. Real threat actors enumerating a Linux h
 
 * Screenshot:
 
+<img width="943" height="159" alt="image" src="https://github.com/user-attachments/assets/eac728a5-93e3-42fe-9bd5-215582b03122" />
+
 * What output reveals to attacker:
+   * Lists exactly which commands the current user is allowed to run with sudo, and as which users. For an attacker, it’s one of the most valuable privilege escalation checks, because it shows the clearest path to root.
 
 * MITRE ATT&CK technique ID:
+   * **T1069.001** (Permission Groups Discovery: Local Groups)
+   * **T1548.003** (Abuse Elevation Control Mechanism: Sudo and Sudo Caching)
 
 ---
 
@@ -303,21 +311,29 @@ The 12 commands above are the baseline. Real threat actors enumerating a Linux h
 
 * Screenshot:
 
+<img width="765" height="101" alt="image" src="https://github.com/user-attachments/assets/2057ec12-cfd7-43ad-b1e9-a03d4405b8f0" />
+
 * What output reveals to attacker:
+   * Shows who’s currently logged into the system and what they’re doing, along with the system uptime and load average. For each user, it lists their username, terminal, the IP address they connected from, login time, how long they’ve been idle, and the command they’re currently running. For an attacker, that reveals whether an admin is actively on the box (so they might want to lay low and avoid noisy activity), other machines on the network that users are connecting from (possible pivot targets), and what users are working on, which could expose sensitive commands or scripts. The uptime also hints at how long it’s been since the last reboot, which can suggest missing kernel patches
 
 * MITRE ATT&CK technique ID:
+   * **T1033** (System Owner/User Discovery)
 
 ---
 
 ### 15. Shell command history left behind by local users
 
-* Command: ``cat ~/.bash_history``
+* Command: ``history``
 
 * Screenshot:
 
+<img width="401" height="219" alt="image" src="https://github.com/user-attachments/assets/738ea099-ad6d-4423-a1d5-b6cc5348ffe4" />
+
 * What output reveals to attacker:
+   * Shows the list of commands the current user has previously run in their shell, which can be a goldmine for an attacker. People often type passwords, API keys, or tokens right into commands (like `mysql -u root -pPassword123` or `curl` with an auth header), so credentials can show up in plain text. It also reveals other servers the user connects to over SSH, file paths to interesting scripts, configs, or backups, how the user administers the system, and which tools they normally use, which helps the attacker blend in. They’ll often also check the history files directly (like `~/.bash_history` or `~/.zsh_history`) for other users if they have access
 
 * MITRE ATT&CK technique ID:
+   * **T1552.003** (Unsecured Credentials: Shell History)
 
 ---
 
@@ -327,9 +343,14 @@ The 12 commands above are the baseline. Real threat actors enumerating a Linux h
 
 * Screenshot:
 
+<img width="410" height="272" alt="image" src="https://github.com/user-attachments/assets/5a11ece1-418e-416f-bd6a-6914de183c26" />
+
 * What output reveals to attacker:
+   * Prints all the environment variables for the current session, which tells an attacker a lot about how the user and system are set up. The big prize is secrets, since developers and apps often store passwords, API keys, database connection strings, or cloud credentials (like `AWS_SECRET_ACCESS_KEY`) in environment variables. It also shows the `PATH` variable, which can reveal writable directories they could abuse for PATH hijacking privilege escalation, plus things like the current user, home directory, shell, and hints about installed software or whether they’re inside a container or CI/CD pipeline.
 
 * MITRE ATT&CK technique ID:
+   * **T1082** (System Information Discovery)
+   * **T1552** (Unsecured Credentials)
 
 ---
 
@@ -473,7 +494,7 @@ The 12 commands above are the baseline. Real threat actors enumerating a Linux h
 <img width="462" height="62" alt="image" src="https://github.com/user-attachments/assets/af55d7c0-bdd3-4648-adcf-7dfd07a96528" />
 
 * What output reveals to an attacker:
-   *
+   * Doesn’t show the password hashes themselves, just the file’s permissions, owner, group, size, and last modified time. For an attacker, the point is checking for misconfigurations.
 
 * MITRE ATT&CK technique ID:
    * **T1003.008** (OS Credential Dumping)
@@ -486,101 +507,237 @@ The 12 commands above are the baseline. Real threat actors enumerating a Linux h
 
 * Screenshot:
 
+<img width="422" height="63" alt="image" src="https://github.com/user-attachments/assets/cfa30b71-92a9-4caa-8e35-7034b4b0c152" />
 
 * What output reveals to an attacker:
-   *
+   * Reveals valid usernames, which accounts log in and from which IP addresses (pointing to other machines to pivot to), when admins are usually active, and the exact sudo commands users have run, which can expose scripts, file paths, or bad habits.
 
 * MITRE ATT&CK technique ID:
-   *
+   * **T1654** (Log Enumeration)
+   * **T1070.002** (Indication Removal: Clear Linux or Mac System Logs)
 
 ---
 
 ### 27. Running containers and container runtime socket permissions
 
-* Command: 
+* Command: `sudo docker ps`
 
 * Screenshot:
 
+<img width="460" height="67" alt="image" src="https://github.com/user-attachments/assets/b93ba796-1652-41f8-8c3b-24be001ef204" />
 
 * What output reveals to an attacker:
-   *
+   * Lists all the currently running Docker containers, showing each one’s container ID, image name and version, the command it’s running, how long it’s been up, its status, exposed and mapped ports, and its name. For an attacker, that reveals what apps and services are running inside containers (like databases or web apps), image versions they can check for known vulnerabilities, ports that expose services to the host or network, and containers worth breaking into for credentials or data.
 
 * MITRE ATT&CK technique ID:
-   *
+   * **T1613** (Container and Resource Discovery)
 
 ---
 
 ### 28. SELinux or AppArmor status
 
-* Command: 
+* Command: `sestatus`
 
 * Screenshot:
 
+<img width="337" height="67" alt="image" src="https://github.com/user-attachments/assets/9266444d-4b78-43b2-a5b3-c78a1611f7ca" />
 
 * What output reveals to an attacker:
-   *
+   * Shows the status of SELinux, a security module that restricts what programs and users can do even if they have normal permissions. It reveals whether SELinux is enabled or disabled, whether it’s in enforcing mode (actively blocking), permissive mode (only logging, not blocking), the loaded policy type (like targeted), and a few other config details. For an attacker, this tells them how much SELinux will get in their way.
 
 * MITRE ATT&CK technique ID:
-   *
+   * **T1518.001** (Software Discovery: Security Software Discovery)
 
 ---
 
 ### 29. Exported NFS / network file shares
 
-* Command: 
+* Command: `showmount -e localhost`
 
 * Screenshot:
 
+<img width="245" height="63" alt="image" src="https://github.com/user-attachments/assets/60bf1a0d-8b9f-414d-a6cb-b04b1fb65aef" />
 
 * What output reveals to an attacker:
-   *
+   * Lists the NFS shares (exports) that the machine is sharing over the network, along with which hosts or IP ranges are allowed to mount each one. For an attacker, that reveals shared directories that might hold sensitive files, backups, or home directories, and shows whether shares are open to everyone (`*`) or a wide subnet, meaning they could mount them from another machine they control. If a share is misconfigured with `no_root_squash` (which they’d confirm in `/etc/exports`), they can mount it from a box where they’re root, drop a SUID root binary into it, and then run it on the target to get root. It also hints at other hosts that rely on these shares, which are possible lateral movement targets.
 
 * MITRE ATT&CK technique ID:
-   *
+   * **T1135** (Network Share Discovery)
 
 ---
 
 ### 30. Hostname, FQDN, and configured domain membership
 
-* Command: 
+* Command: `hostnamectl`
 
 * Screenshot:
 
+<img width="511" height="282" alt="image" src="https://github.com/user-attachments/assets/33db98e0-adda-49b2-954d-373f26e3fb82" />
 
 * What output reveals to an attacker:
-   *
+   * Shows the machine’s hostname along with details like the operating system and version, kernel version, CPU architecture, hardware vendor and model, machine ID, and the virtualization type if it’s running in a VM or container (like kvm, vmware, or docker). For an attacker, the OS and kernel versions point to known exploits for privilege escalation, the architecture tells them which payloads will run, and the hostname can hint at the machine’s role
 
 * MITRE ATT&CK technique ID:
-   *
+   * **T1082** (System Information Discovery)
 
 ---
 
 ### 31. World-writable files and directories in system locations
 
-* Command: 
+* Command: `find / -xdev -type f -perm -0002 2>/dev/null`
 
 * Screenshot:
 
+<img width="406" height="50" alt="image" src="https://github.com/user-attachments/assets/64e72376-32f5-48f9-82e2-a6b8cf60d7b9" />
 
 * What output reveals to an attacker:
-   *
+   * Searches for world-writable files, meaning files that any user on the system can modify. For an attacker, this is a big privilege escalation check, because if a world-writable file is a script run by root (through cron, a systemd service, or a timer), they can add their own commands and wait for root to execute them.
 
 * MITRE ATT&CK technique ID:
-   *
+   * **T1083** (File and Directory and Discovery)
+   * **T1053** (Scheduled Task/Job)
+   * **T1574** (Hijack Execution Flow)
 
 ---
 
 ### 32. Files opened by running processes, including deleted-but-still-open files
 
-* Command: 
+* Command: `lsof`
 
 * Screenshot:
 
+<img width="939" height="279" alt="image" src="https://github.com/user-attachments/assets/40858743-ac27-44a5-aa4d-8ac08b708937" />
 
 * What output reveals to an attacker:
-   *
+   * Lists all open files on the system and which processes have them open, and since Linux treats almost everything as a file, that includes regular files, directories, libraries, devices, pipes, and network sockets. Run as a regular user it mostly shows that user’s processes, but with sudo it shows everything. For an attacker, it reveals which processes are running and what they’re touching, so they can find sensitive files currently in use (like databases, config files, or logs), spot credentials or keys being read by apps, see which programs have network connections open and to where (with `lsof -i`), and identify deleted files that are still held open by a process, which can sometimes be recovered. It also helps them spot security tools or monitoring processes.
 
 * MITRE ATT&CK technique ID:
-   *
+   * **T1057** (Process Discovery)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Additional Research
+
+Research and document 5 additional Linux LOLBin commands useful for host enumeration. For each, provide:
+
+* The command and its flags
+* What information it gathers
+* Why an attacker would want that information
+
+--- 
+
+* The command and its flags: `pstree`
+   * `-a` shows the full command line arguments for each process
+   * `-u` shows when a process runs as a different user
+   * `-p` shows process IDs
+
+* What information it gathers:
+   * All running processes displayed as a tree so you can see which process started which.
+
+* Why an attacker would want that information:
+   * The tree shows how services are launched and which ones run as root, making it easy to spot root processes that call scripts they might be able to modify. Command line arguments can leak passwords, API keys, or config file paths, and the tree also exposes security tools, monitoring agents, and whether they’re inside a container.* Screenshot:
+
+<img width="774" height="461" alt="image" src="https://github.com/user-attachments/assets/a8f113c4-5f38-4689-8067-936b26c5e744" />
 
 ---
+
+* The command and its flags: `getent passwd`
+   * `getent` queries a system database and `passwd` tells it to pull the user account database
+
+* What information it gathers:
+   * All user accounts the system knows about, with usernames, UIDs, home directories, and shells.
+
+* Why an attacker would want that information:
+   * It pulls from every source the system is configured to use, including LDAP, Active Directory, or NIS. So it can reveal domain or network accounts that never show up in the local file, giving the attacker a bigger list of targets and hinting that the box is joined to a larger directory they could pivot into.
+
+* Screenshot:
+
+<img width="456" height="242" alt="image" src="https://github.com/user-attachments/assets/77f6c8ff-bb76-4697-8077-009512acf0a2" />
+
+---
+
+* The command and its flags: `lscpu`
+   * No Flags: summary view with architecture, cores, hypervisor, and vulnerabilities
+
+* What information it gathers:
+   * CPU architecture, vendor and model, number of cores and threads, hypervisor vendor and virtualization type, and a list of CPU vulnerabilities with their mitigation status.
+
+* Why an attacker would want that information:
+   * The architecture tells them which compiled exploits and payloads will run. The hypervisor field reveals whether they’re on a VM, which can hint at a sandbox or honeypot. The vulnerability section shows whether hardware flaws like Spectre or Meltdown are unmitigated, and the core count tells them how much load they can add (like a cryptominer) before it gets noticed.
+
+* Screenshot:
+
+<img width="930" height="507" alt="image" src="https://github.com/user-attachments/assets/9a26c345-2688-4cb7-96cd-380c20b7be5b" />
+
+---
+
+* The command and its flags: `cat /etc/hosts`
+   * `cat` prints the file, which maps hostnames to IP addresses before DNS is checked
+
+* What information it gathers:
+   * Static hostname to IP mappings set on the machine
+
+* Why an attacker would want that information:
+   * Admins often add internal servers here, so it can reveal hostnames and IPs of databases, file servers, or dev environments that aren’t public. That gives the attacker lateral movement targets without scanning. It’s also a target for tampering, since editing it (with root) can redirect traffic to an attacker-controlled host.
+
+* Screenshot:
+
+<img width="520" height="157" alt="image" src="https://github.com/user-attachments/assets/fc3aa84e-e039-4ce5-a0ac-5647599b6003" />
+
+---
+
+* The command and its flags: `arp -a`
+   * `-a` shows all entries in the ARP cache
+   * `-n` shows raw IPs instead of resolving hostnames, which is faster and avoids DNS lookups.
+
+* What information it gathers:
+   * The ARP cache, meaning other devices on the local network this machine recently talked to, with their IP and MAC addresses.
+
+* Why an attacker would want that information:
+   * It quietly reveals nearby hosts without a noisy network scan, including the default gateway and other machines worth targeting. MAC addresses can hint at device vendors or VMs, and knowing the gateway and neighbors sets up attacks like ARP spoofing.
+
+* Screenshot:
+
+<img width="437" height="99" alt="image" src="https://github.com/user-attachments/assets/d40809f8-5070-4922-86ce-f0cc1d0a37b8" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Compression
+
+After completing all enumeration commands, compress all output files into one archive using each of these compression tools from the "Lab Environment Setup."
+
