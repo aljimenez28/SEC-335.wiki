@@ -752,7 +752,7 @@ vim enumeration_discovery.sh
 
 ### 2. Write the script with all 32 commands
 
-[enumeration_discovery.sh](url)
+[enumeration_discovery.sh](https://github.com/aljimenez28/SEC-335/blob/main/enumeration_discovery.sh)
 
 ### 3. Run script and verify output
 
