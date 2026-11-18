@@ -285,7 +285,7 @@ Find the native Linux command to run each item below; some are likely tools you 
 
 
 
-# Commands to Discover (Threat Actor Tradecraft)
+# Task 2: Commands to Discover (Threat Actor Tradecraft)
 
 The 12 commands above are the baseline. Real threat actors enumerating a Linux host, from commodity web-shell operators to state-sponsored groups, go further, hunting for escalation paths, stolen credentials, persistence mechanisms, and the defenses in their way. For each item below, research and find the Linux command (or system file / proc path) an attacker would use, run it, and save its output to its own file in /tmp/enumeration/ using the same naming scheme as the first 12.
 
@@ -635,7 +635,7 @@ The 12 commands above are the baseline. Real threat actors enumerating a Linux h
 
 
 
-# Additional Research
+# Task 3: Additional Research
 
 Research and document 5 additional Linux LOLBin commands useful for host enumeration. For each, provide:
 
@@ -739,7 +739,43 @@ Research and document 5 additional Linux LOLBin commands useful for host enumera
 
 
 
-# Compression
+# Task 4: Compression
 
 After completing all enumeration commands, compress all output files into one archive using each of these compression tools from the "Lab Environment Setup."
 
+
+### 1. Create a file
+
+```
+vim enumeration_discovery.sh
+```
+
+### 2. Write the script with all 32 commands
+
+[enumeration_discovery.sh](url)
+
+### 3. Run script and verify output
+
+
+<img width="367" height="112" alt="image" src="https://github.com/user-attachments/assets/4a871461-4eec-43f1-8eb8-fe014a7f3647" />
+
+<img width="933" height="239" alt="image" src="https://github.com/user-attachments/assets/faea591b-783d-4681-b6f7-53bd4d7da601" />
+
+
+
+### 4. Create archiving 
+
+```
+rm -rf /tmp/submit
+mkdir -p /tmp/submit && cp /tmp/enumeration/*.txt /tmp/submit/
+tar -czvf ~/command_output.tar.gz -C /tmp submit
+```
+
+<img width="556" height="275" alt="image" src="https://github.com/user-attachments/assets/459f64a5-cd58-412d-b47c-dca72e02788c" />
+
+
+### 5. Archiving the directory directly
+
+### 6. Verifying the archive
+
+<img width="309" height="73" alt="image" src="https://github.com/user-attachments/assets/5085a57b-d8c6-439f-8600-511db5084584" />
