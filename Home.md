@@ -16,6 +16,11 @@
 
 * ### [Week 10- Linux Initial Access]( ) 
 
+* ### [Week 11- Pentesting Web Applications]( ) 
+
+* ### [Week 12- Web Pentesting](https://github.com/aljimenez28/SEC-335/wiki/Web-Pentesting) 
+
+
 # Course Description and Outcomes
 
 Operating Systems and Internet-based applications are common sources of security breaches. Students will learn about the information security flaws in software systems, vulnerabilities inherent in common network services, ways to secure Internet servers and services, and increasing security awareness in organizations. Students will also learn the methodologies and tools used to probe networks for vulnerabilities and propose solutions. Hands-on activities will give the necessary background to assess security. Scenarios will provide opportunities to discuss security, ethics, and incident response.
