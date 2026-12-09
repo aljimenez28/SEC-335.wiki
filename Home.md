@@ -14,7 +14,7 @@
 
 * ### [Week 9- Linux Enumeration](https://github.com/aljimenez28/SEC-335/wiki/Living-Off-the-Land-on-Linux-%E2%80%90-Host-Enumeration)
 
-* ### [Week 10- Linux Initial Access]( ) 
+* ### [Week 10- Linux Initial Access](https://github.com/aljimenez28/SEC-335/wiki/Initial-Access-on-Linux) 
 
 * ### [Week 11- Pentesting Web Applications]( ) 
 
